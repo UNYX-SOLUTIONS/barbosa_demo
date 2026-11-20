@@ -1,26 +1,27 @@
-// WelcomeUser.tsx
 import { CalendarDays, ChevronRight } from "lucide-react";
+import { useAuth } from "@/hooks/useAuth";
 
 interface WelcomeUserProps {
   userName?: string;
-  role?: string;
   greeting?: string;
   subtitle?: string;
 }
 
 export default function WelcomeUser({
-  userName = "Admin User",
+  userName,
   greeting = "Bienvenido de vuelta",
-  subtitle = "Aquí tienes el resumen de tus proformas.",
+  subtitle = "Aquí tienes el resumen de tus compras.",
 }: WelcomeUserProps) {
-  // Fecha local en formato es-PE corto (ej: "mié, 30 sep")
-  const today = new Intl.DateTimeFormat("es-PE", {
+  const { user } = useAuth();
+
+  const today = new Intl.DateTimeFormat("es-EC", {
     weekday: "short",
     day: "2-digit",
     month: "short",
   }).format(new Date());
 
-  const firstName = userName.split(" ")[0];
+  const resolvedName = userName || user?.name || user?.email?.split("@")[0] || "Usuario";
+  const firstName = resolvedName.split(" ")[0];
 
   return (
     <section
@@ -29,8 +30,7 @@ export default function WelcomeUser({
     >
       <div className="flex items-center gap-2">
         <h2 className="truncate text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">
-          {greeting},{" "}
-          <span className="text-unyx-blue">{firstName}</span>
+          {greeting}, <span className="text-unyx-blue">{firstName}</span>
         </h2>
       </div>
 

@@ -37,6 +37,7 @@ model User {
   role          UserRole      @default(COMERCIAL)
   proformas     Proforma[]
   mantenimientos Maintenance[]
+  compras       Compra[]
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
 }
@@ -127,6 +128,41 @@ model Maintenance {
   createdBy           User?               @relation(fields: [createdById], references: [id])
   createdAt           DateTime            @default(now())
   updatedAt           DateTime            @updatedAt
+}
+
+model Compra {
+  id                String          @id @default(cuid())
+  codigo            String          @unique
+  fecha             DateTime
+  origen            String          @default("manual")
+  responsable       String?
+  proveedor         String?
+  estado            String          @default("registrada")
+  whatsappMessageId String?         @unique
+  productos         CompraProducto[]
+  createdById       String?
+  createdBy         User?           @relation(fields: [createdById], references: [id])
+  deletedAt         DateTime?
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+
+  @@index([fecha])
+  @@index([origen])
+  @@index([proveedor])
+  @@index([deletedAt])
+}
+
+model CompraProducto {
+  id             String   @id @default(cuid())
+  compraId       String
+  compra         Compra   @relation(fields: [compraId], references: [id], onDelete: Cascade)
+  nombre         String
+  cantidad       Decimal  @db.Decimal(12, 2)
+  unidad         String   @default("unidad")
+  precioUnitario Decimal? @db.Decimal(12, 2)
+  orden          Int      @default(0)
+
+  @@index([compraId])
 }
 
 model Sequence {

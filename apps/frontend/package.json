@@ -19,6 +19,7 @@
     "@unyx/shared-schemas": "workspace:*",
     "@unyx/shared-types": "workspace:*",
     "axios": "^1.11.0",
+    "exceljs": "^4.4.0",
     "i18next": "^25.3.2",
     "jspdf": "^3.0.1",
     "jspdf-autotable": "^5.0.2",

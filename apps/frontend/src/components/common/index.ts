@@ -7,6 +7,7 @@ export { default as InputField } from "@/components/common/InputField";
 export { default as LoadingSpinner } from "@/components/common/LoadingSpinner";
 export { default as Modal } from "@/components/common/Modal";
 export { default as PageHeader } from "@/components/common/PageHeader";
+export { default as SelectField } from "@/components/common/SelectField";
 export { default as SkeletonLoader } from "@/components/common/SkeletonLoader";
 export { default as StatusBadge } from "@/components/common/StatusBadge";
 export { default as SummaryCard } from "@/components/common/SummaryCard";

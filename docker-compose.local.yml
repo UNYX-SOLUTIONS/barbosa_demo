@@ -1,0 +1,18 @@
+# Override SOLO para probar la demo en el equipo local.
+# No usar en el VPS: en producción el acceso es únicamente vía Traefik.
+#
+# Uso:
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up -d --build
+#   Abrir http://localhost:8080
+#
+# También expone PostgreSQL en 127.0.0.1 para ejecutar migraciones/seed o el
+# backend desde el host con `pnpm dev:backend`.
+
+services:
+  barbosa_demo:
+    ports:
+      - "127.0.0.1:${DEMO_HTTP_PORT:-8080}:80"
+
+  barbosa_demo_db:
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"

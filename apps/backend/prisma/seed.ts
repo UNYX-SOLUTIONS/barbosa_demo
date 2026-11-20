@@ -30,6 +30,24 @@ async function main() {
     },
   });
 
+  const barbosaPassword = process.env.SEED_BARBOSA_PASSWORD || "Barbosa123!";
+  const barbosaHash = await bcrypt.hash(barbosaPassword, 10);
+
+  await prisma.user.upsert({
+    where: { email: "admin@barbosaguayaca.com" },
+    update: {
+      passwordHash: barbosaHash,
+      name: "Administrador Barbosa",
+      role: "ADMIN",
+    },
+    create: {
+      email: "admin@barbosaguayaca.com",
+      passwordHash: barbosaHash,
+      name: "Administrador Barbosa",
+      role: "ADMIN",
+    },
+  });
+
   await prisma.sequence.upsert({
     where: { key: "proforma" },
     update: {},
@@ -42,7 +60,15 @@ async function main() {
     create: { key: "mantenimiento", value: 0 },
   });
 
-  console.log("Seed completado: usuarios admin/demo y secuencias 'proforma' y 'mantenimiento' creados.");
+  await prisma.sequence.upsert({
+    where: { key: "compra" },
+    update: {},
+    create: { key: "compra", value: 0 },
+  });
+
+  console.log(
+    "Seed completado: usuarios admin/demo/Barbosa y secuencias 'proforma', 'mantenimiento' y 'compra' creadas."
+  );
 }
 
 main()

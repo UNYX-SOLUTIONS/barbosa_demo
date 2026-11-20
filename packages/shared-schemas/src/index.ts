@@ -77,6 +77,39 @@ export const maintenanceClienteSchema = z.object({
   ciudad: z.string().optional(),
 });
 
+const optionalMoneySchema = z.preprocess(
+  (value) => (value === "" || value === null || value === undefined ? null : value),
+  z.coerce.number().finite().nonnegative().nullable()
+);
+
+const fechaSchema = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Formato de fecha inválido (YYYY-MM-DD)");
+
+export const compraOrigenEnum = z.enum(["manual", "whatsapp"]);
+
+export const compraProductoSchema = z.object({
+  nombre: z.string().trim().min(1),
+  cantidad: z.coerce.number().finite().positive(),
+  unidad: z.string().trim().min(1).default("unidad"),
+  precioUnitario: optionalMoneySchema.default(null),
+});
+
+export const compraInputSchema = z.object({
+  codigo: z
+    .string()
+    .trim()
+    .min(1)
+    .max(40)
+    .regex(/^[A-Za-z0-9_-]+$/, "El código solo admite letras, números, guiones y guiones bajos")
+    .optional(),
+  fecha: fechaSchema,
+  origen: compraOrigenEnum.default("manual"),
+  responsable: z.string().trim().max(120).optional().nullable(),
+  proveedor: z.string().trim().max(200).optional().nullable(),
+  estado: z.string().trim().min(1).max(60).default("registrada"),
+  whatsappMessageId: z.string().trim().max(200).optional().nullable(),
+  productos: z.array(compraProductoSchema).min(1),
+});
+
 export const maintenanceInputSchema = z.object({
   fecha: z.string().min(1),
   estado: maintenanceEstadoEnum,
@@ -103,3 +136,6 @@ export type ProformaInput = z.infer<typeof proformaInputSchema>;
 export type MaintenanceEstado = z.infer<typeof maintenanceEstadoEnum>;
 export type MaintenanceEquipoInput = z.infer<typeof maintenanceEquipoSchema>;
 export type MaintenanceInput = z.infer<typeof maintenanceInputSchema>;
+export type CompraOrigen = z.infer<typeof compraOrigenEnum>;
+export type CompraProductoInput = z.infer<typeof compraProductoSchema>;
+export type CompraInput = z.infer<typeof compraInputSchema>;

@@ -11,6 +11,7 @@ import { proformasRouter } from "./modules/proformas/proformas.routes.js";
 import { clientesRouter } from "./modules/clientes/clientes.routes.js";
 import { productosRouter } from "./modules/productos/productos.routes.js";
 import { mantenimientosRouter } from "./modules/mantenimientos/mantenimientos.routes.js";
+import { comprasRouter } from "./modules/compras/compras.routes.js";
 import { errorHandler, notFound } from "./middleware/errorHandler.js";
 
 export const app = express();
@@ -34,6 +35,7 @@ app.use("/api/proformas", proformasRouter);
 app.use("/api/clientes", clientesRouter);
 app.use("/api/productos", productosRouter);
 app.use("/api/mantenimientos", mantenimientosRouter);
+app.use("/api/compras", comprasRouter);
 
 app.use(notFound);
 app.use(errorHandler);

@@ -22,6 +22,7 @@ export default defineConfig({
       output: {
         manualChunks: {
           pdf: ["jspdf", "jspdf-autotable"],
+          excel: ["exceljs"],
           vendor: ["react", "react-dom", "react-router-dom", "axios"],
         },
       },

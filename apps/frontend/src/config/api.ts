@@ -7,7 +7,7 @@ export const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("unyx_token");
+  const token = localStorage.getItem("barbosa_token");
   if (token) config.headers.Authorization = `Bearer ${token}`;
   return config;
 });
@@ -17,8 +17,8 @@ api.interceptors.response.use(
   (error) => {
     if (error.response?.status === 401) {
       const onLoginPage = window.location.pathname === "/login";
-      if (!onLoginPage && localStorage.getItem("unyx_token")) {
-        localStorage.removeItem("unyx_token");
+      if (!onLoginPage && localStorage.getItem("barbosa_token")) {
+        localStorage.removeItem("barbosa_token");
         window.location.assign("/login");
       }
     }

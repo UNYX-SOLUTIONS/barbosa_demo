@@ -9,6 +9,8 @@ COPY package.json pnpm-workspace.yaml pnpm-lock.yaml* ./
 COPY apps/backend/package.json apps/backend/package.json
 
 COPY packages/shared-schemas/package.json packages/shared-schemas/package.json
+COPY packages/shared-types/package.json packages/shared-types/package.json
+COPY packages/eslint-config/package.json packages/eslint-config/package.json
 
 RUN pnpm install --frozen-lockfile
 

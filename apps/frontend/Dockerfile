@@ -5,8 +5,8 @@ WORKDIR /workspace
 RUN corepack enable
 
 # Build args de entorno (inyectados como variables Vite en el build)
-ARG VITE_API_URL
-ARG VITE_APP_NAME
+ARG VITE_API_URL=/api
+ARG VITE_APP_NAME="Barbosa Guayaca"
 ENV VITE_API_URL=${VITE_API_URL}
 ENV VITE_APP_NAME=${VITE_APP_NAME}
 
@@ -21,6 +21,7 @@ COPY apps/frontend/package.json ./apps/frontend/package.json
 
 COPY packages/shared-schemas/package.json ./packages/shared-schemas/package.json
 COPY packages/shared-types/package.json ./packages/shared-types/package.json
+COPY packages/eslint-config/package.json ./packages/eslint-config/package.json
 
 # Instalación reproducible
 RUN pnpm install --frozen-lockfile

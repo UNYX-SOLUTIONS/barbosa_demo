@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { ChevronDown, LogOut, UserRound } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { ChevronDown, LogOut } from "lucide-react";
 import FloatingMenu from "@/components/common/FloatingMenu";
 import ThemeOptions from "@/components/layout/ThemeOptions";
 import { useAuth } from "@/hooks/useAuth";
@@ -73,17 +73,6 @@ export default function UserMenu() {
           </div>
 
           <div className="p-1.5">
-            <Link
-              to="/configuracion"
-              onClick={() => setOpen(false)}
-              className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-slate-600 dark:text-slate-400 transition-colors hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-slate-100"
-            >
-              <UserRound className="h-3.5 w-3.5" aria-hidden="true" />
-              Configuración del perfil
-            </Link>
-
-            <div className="my-1 border-t border-slate-100 dark:border-slate-800" />
-
             <p className="px-3 pb-0.5 pt-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
               Tema
             </p>

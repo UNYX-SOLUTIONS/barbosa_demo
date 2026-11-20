@@ -29,9 +29,9 @@ export default function MainLayout() {
 
           <footer className="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-4">
             <div className="mx-auto flex w-full max-w-[1600px] flex-col gap-1 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-              <p>© {new Date().getFullYear()} UNYX Solutions S.A.S.</p>
+              <p>© {new Date().getFullYear()} Barbosa Guayaca</p>
 
-              <p>UNYX Workspace</p>
+              <p>Desarrollado por UNYX Solutions S.A.S.</p>
             </div>
           </footer>
         </main>
