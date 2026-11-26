@@ -1,10 +1,9 @@
 # Barbosa Guayaca — Demo de Gestión de Compras
 
-Aplicación independiente construida a partir del workspace de UNYX ERP. Conserva el
-diseño, los componentes visuales y la estructura del ERP, pero queda limitada a:
+Aplicación independiente construida a partir del workspace de UNYX ERP. Incluye:
 
-- **Dashboard** (`/dashboard`)
-- **Compras** (`/compras`)
+- **Presentación comercial interactiva** (`/` y `/propuesta-comercial`) — pública, sin login.
+- **Demo operativa protegida**: **Dashboard** (`/dashboard`) y **Compras** (`/compras`).
 
 Arquitectura de esta demo:
 
@@ -24,6 +23,17 @@ PostgreSQL 16 (barbosa_demo_db)
 No se utiliza Firebase. El backend copiado del ERP se reutiliza con una **base de datos
 nueva y exclusiva** (`barbosa_demo`); no se leen ni migran datos del ERP original.
 
+## Presentación comercial
+
+La landing comercial está en `/` y `/propuesta-comercial` y no requiere autenticación.
+Incluye 28 diapositivas navegables con teclado, touch, índice, pantalla completa e
+impresión/PDF, además de simuladores de compras por WhatsApp, atención al cliente,
+CRM Kanban, comparador y calculadora de inversión.
+
+- Configuración editable: `apps/frontend/src/modules/commercial-proposal/config/barbosaCommercialProposal.json`
+- Módulo: `apps/frontend/src/modules/commercial-proposal/`
+- Salida PDF: botón **Guardar como PDF** o **Descargar propuesta**.
+- El acceso operativo sigue en `/login`; `/dashboard` y `/compras` mantienen su protección.
 ## Requisitos
 
 - Node.js 22 o superior

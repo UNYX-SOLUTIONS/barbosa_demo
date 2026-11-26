@@ -1,4 +1,4 @@
-import { createBrowserRouter, Navigate } from "react-router-dom";
+import { createBrowserRouter } from "react-router-dom";
 import { lazy, Suspense, type ComponentType, type LazyExoticComponent } from "react";
 
 import MainLayout from "@/layouts/MainLayout";
@@ -10,6 +10,9 @@ const ComprasDashboardPage = lazy(
   () => import("@/modules/compras/pages/ComprasDashboardPage")
 );
 const ComprasPage = lazy(() => import("@/modules/compras/pages/ComprasPage"));
+const CommercialPresentationPage = lazy(
+  () => import("@/modules/commercial-proposal/pages/CommercialPresentationPage")
+);
 const NotFoundPage = lazy(() => import("@/modules/errors/pages/NotFoundPage"));
 
 function withSuspense(Component: LazyExoticComponent<ComponentType>) {
@@ -32,17 +35,20 @@ export const router = createBrowserRouter([
     element: <LoginPage />,
   },
   {
+    path: "/propuesta-comercial",
+    element: withSuspense(CommercialPresentationPage),
+  },
+  {
     path: "/",
+    element: withSuspense(CommercialPresentationPage),
+  },
+  {
     element: (
       <ProtectedRoute>
         <MainLayout />
       </ProtectedRoute>
     ),
     children: [
-      {
-        index: true,
-        element: <Navigate to="/dashboard" replace />,
-      },
       {
         path: "dashboard",
         element: withSuspense(ComprasDashboardPage),

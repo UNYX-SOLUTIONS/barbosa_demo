@@ -1,0 +1,164 @@
+.proposal-root {
+  height: 100dvh;
+  overflow: hidden;
+  background: #f7f9fc;
+}
+
+.proposal-slide {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+.proposal-slide-inner {
+  min-height: 100%;
+}
+
+.print-only {
+  display: none;
+}
+
+@keyframes proposal-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes proposal-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes proposal-pulse-soft {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+.proposal-animate {
+  animation: proposal-rise 0.45s ease-out both;
+}
+
+.proposal-pop {
+  animation: proposal-pop 0.28s ease-out both;
+}
+
+.proposal-pulse {
+  animation: proposal-pulse-soft 2.4s ease-in-out infinite;
+}
+
+.proposal-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.proposal-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #cbd5e1;
+}
+
+.proposal-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proposal-animate,
+  .proposal-pop,
+  .proposal-pulse {
+    animation: none !important;
+  }
+
+  .proposal-slide {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 6mm;
+  }
+
+  html,
+  body,
+  #root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  .proposal-root {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  .no-print,
+  .proposal-chrome,
+  .proposal-slide-index {
+    display: none !important;
+  }
+
+  .proposal-slides {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .proposal-slide {
+    display: block !important;
+    height: 196mm !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .proposal-slide:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  .proposal-slide-inner {
+    width: 1440px !important;
+    max-width: none !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    zoom: var(--print-scale, 0.72);
+    transform-origin: top left;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-hide {
+    display: none !important;
+  }
+
+  * {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+}

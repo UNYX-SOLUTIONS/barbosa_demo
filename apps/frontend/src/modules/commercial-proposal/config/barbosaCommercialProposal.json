@@ -1,0 +1,739 @@
+{
+  "project": {
+    "name": "Barbosa Guayaca - Transformación Digital Gastronómica",
+    "type": "interactive_commercial_presentation",
+    "language": "es-EC",
+    "currency": "USD",
+    "provider": "UNYX SOLUTIONS S.A.S.",
+    "client": "Barbosa Guayaca",
+    "objective": "Presentar dos propuestas comerciales de transformación digital gastronómica mediante software personalizado, inteligencia artificial, automatización y WhatsApp.",
+    "business_model": "Implementación inicial accesible y suscripción mensual recurrente"
+  },
+  "commercial_strategy": {
+    "main_message": "Tecnología que evoluciona junto con tu restaurante.",
+    "secondary_message": "Centraliza tu operación, automatiza tus procesos y transforma la experiencia de tus clientes.",
+    "value_proposition": [
+      "Soluciones desarrolladas de acuerdo con las necesidades del restaurante",
+      "Baja inversión inicial",
+      "Mensualidad fija dentro del alcance contratado",
+      "Infraestructura tecnológica administrada por UNYX",
+      "Inteligencia artificial aplicada a procesos reales",
+      "Integración con WhatsApp",
+      "Acompañamiento técnico continuo",
+      "Escalabilidad y evolución progresiva"
+    ],
+    "communication_rules": [
+      "Priorizar beneficios empresariales sobre especificaciones técnicas.",
+      "No saturar las diapositivas con texto.",
+      "Mostrar ejemplos concretos de funcionamiento.",
+      "No mencionar costos internos de UNYX.",
+      "No mencionar márgenes de utilidad de UNYX.",
+      "No mencionar precios del proveedor actual del cliente.",
+      "No presentar la integración con Restaurante PE como garantizada.",
+      "No prometer desarrollo ilimitado.",
+      "No presentar las funcionalidades planificadas como funcionalidades ya implementadas.",
+      "No presentar datos ficticios como resultados reales del restaurante.",
+      "Diferenciar claramente implementación inicial y suscripción mensual."
+    ]
+  },
+  "proposals": {
+    "proposal_1": {
+      "id": "pos_ai",
+      "name": "Sistema Integral de Gestión Gastronómica",
+      "short_name": "UNYX POS + IA",
+      "tagline": "El control de todo tu restaurante en una sola plataforma.",
+      "description": "Plataforma personalizada que centraliza las ventas, inventario, compras, recetas, costos y análisis del restaurante, incorporando inteligencia artificial para automatizar procesos operativos mediante WhatsApp.",
+      "objective": "Digitalizar y centralizar la operación gastronómica, mejorar el control de recursos y facilitar la toma de decisiones.",
+      "development_model": {
+        "type": "Desarrollo modular y progresivo",
+        "customizable": true,
+        "scalable": true,
+        "existing_demo": "Registro inteligente de compras mediante WhatsApp",
+        "transition_strategy": "Mantener el sistema actual durante el desarrollo y migrar progresivamente cuando los módulos estén validados."
+      },
+      "modules": [
+        {
+          "id": "pos",
+          "name": "Punto de venta",
+          "icon": "monitor",
+          "features": [
+            "Registro de ventas",
+            "Gestión de mesas",
+            "Pedidos para consumo en local",
+            "Pedidos para llevar",
+            "Gestión de comandas",
+            "Descuentos autorizados",
+            "Métodos de pago",
+            "Historial de ventas",
+            "Anulaciones con permisos"
+          ]
+        },
+        {
+          "id": "cash_management",
+          "name": "Gestión de caja",
+          "icon": "wallet",
+          "features": [
+            "Apertura y cierre de caja",
+            "Ingresos y egresos",
+            "Arqueos de caja",
+            "Control de diferencias",
+            "Reportes por turno",
+            "Historial de movimientos"
+          ]
+        },
+        {
+          "id": "inventory",
+          "name": "Gestión de inventario",
+          "icon": "warehouse",
+          "features": [
+            "Control de materias primas",
+            "Existencias actualizadas",
+            "Entradas y salidas",
+            "Control de mermas",
+            "Ajustes de inventario",
+            "Alertas de stock mínimo",
+            "Descuento de ingredientes según recetas",
+            "Comparación de consumo teórico y real"
+          ]
+        },
+        {
+          "id": "recipes",
+          "name": "Recetas y costos",
+          "icon": "chef-hat",
+          "features": [
+            "Definición de ingredientes por plato",
+            "Cantidades y unidades de medida",
+            "Rendimiento de materias primas",
+            "Costos de preparación",
+            "Actualización de costos según compras",
+            "Margen sobre costo de ingredientes",
+            "Análisis de rentabilidad por plato"
+          ]
+        },
+        {
+          "id": "purchases",
+          "name": "Gestión de compras",
+          "icon": "shopping-cart",
+          "features": [
+            "Registro de compras",
+            "Ingreso de mercadería",
+            "Registro de precios",
+            "Historial de adquisiciones",
+            "Gestión de proveedores",
+            "Comparación de precios históricos",
+            "Registro inteligente mediante WhatsApp"
+          ]
+        },
+        {
+          "id": "purchase_ai",
+          "name": "Compras inteligentes con IA",
+          "icon": "brain",
+          "highlight": true,
+          "features": [
+            "Procesamiento de mensajes de texto",
+            "Transcripción de notas de voz",
+            "Procesamiento de fotografías de facturas",
+            "Interpretación de notas de venta",
+            "Identificación de productos",
+            "Extracción de cantidades y unidades",
+            "Identificación de precios",
+            "Validación previa al registro",
+            "Actualización de compras e inventario"
+          ]
+        },
+        {
+          "id": "suppliers",
+          "name": "Gestión de proveedores",
+          "icon": "truck",
+          "features": [
+            "Directorio de proveedores",
+            "Historial de compras",
+            "Comparación de precios",
+            "Seguimiento de variaciones de costos",
+            "Consulta de productos adquiridos"
+          ]
+        },
+        {
+          "id": "menu",
+          "name": "Gestión de menú",
+          "icon": "utensils",
+          "features": [
+            "Administración de platos",
+            "Categorías",
+            "Precios de venta",
+            "Disponibilidad",
+            "Fotografías",
+            "Descripción de productos"
+          ]
+        },
+        {
+          "id": "kitchen",
+          "name": "Gestión de cocina",
+          "icon": "cooking-pot",
+          "features": [
+            "Visualización de comandas",
+            "Pedidos pendientes",
+            "Pedidos en preparación",
+            "Pedidos listos",
+            "Seguimiento de tiempos de preparación"
+          ]
+        },
+        {
+          "id": "users",
+          "name": "Usuarios y permisos",
+          "icon": "users",
+          "features": [
+            "Roles de usuario",
+            "Permisos personalizados",
+            "Accesos administrativos",
+            "Accesos operativos",
+            "Trazabilidad de operaciones"
+          ]
+        },
+        {
+          "id": "analytics",
+          "name": "Inteligencia de negocios",
+          "icon": "chart-no-axes-combined",
+          "features": [
+            "Dashboard de ventas",
+            "Ventas por día, semana y mes",
+            "Productos más vendidos",
+            "Costos de materias primas",
+            "Rentabilidad por plato",
+            "Indicadores de inventario",
+            "Análisis de mermas",
+            "Comparación de períodos",
+            "Exportación de reportes"
+          ]
+        }
+      ],
+      "purchase_ai_demo": {
+        "title": "Registra tus compras con un simple mensaje de WhatsApp",
+        "subtitle": "Menos digitación, mayor control y más tiempo para tu negocio.",
+        "simulation_only": true,
+        "input_methods": ["Audio", "Fotografía", "Texto"],
+        "example_audio_transcription": "Hoy compramos 20 libras de camarón a 4 dólares la libra, 10 libras de arroz por 8 dólares y 5 dólares de cebolla.",
+        "extracted_data": [
+          {
+            "product": "Camarón",
+            "quantity": 20,
+            "unit": "lb",
+            "unit_price": 4,
+            "total": 80,
+            "validation_status": "complete"
+          },
+          {
+            "product": "Arroz",
+            "quantity": 10,
+            "unit": "lb",
+            "unit_price": 0.8,
+            "total": 8,
+            "validation_status": "complete"
+          },
+          {
+            "product": "Cebolla",
+            "quantity": null,
+            "unit": null,
+            "unit_price": null,
+            "total": 5,
+            "validation_status": "requires_clarification"
+          }
+        ],
+        "total_purchase": 93,
+        "workflow": [
+          {
+            "step": 1,
+            "title": "Envía un mensaje",
+            "description": "El colaborador envía un audio, texto o fotografía mediante WhatsApp."
+          },
+          {
+            "step": 2,
+            "title": "La IA interpreta",
+            "description": "Se identifican productos, cantidades, unidades y precios."
+          },
+          {
+            "step": 3,
+            "title": "Validación",
+            "description": "Se solicitan datos faltantes y se verifica la información."
+          },
+          {
+            "step": 4,
+            "title": "Confirmación",
+            "description": "El colaborador confirma los datos antes del registro definitivo."
+          },
+          {
+            "step": 5,
+            "title": "Actualización automática",
+            "description": "La compra confirmada actualiza el inventario y los costos correspondientes."
+          }
+        ]
+      },
+      "dashboard_demo": {
+        "title": "Conoce la rentabilidad de tu restaurante",
+        "data_type": "Datos ilustrativos",
+        "kpis": [
+          { "label": "Ventas del mes", "value": 18450, "format": "currency" },
+          { "label": "Costo de ingredientes", "value": 6273, "format": "currency" },
+          { "label": "Margen sobre ingredientes", "value": 66, "format": "percentage" },
+          { "label": "Margen antes de otros gastos", "value": 12177, "format": "currency" }
+        ],
+        "product_profitability": [
+          { "name": "Encebollado", "margin": 72 },
+          { "name": "Arroz marinero", "margin": 65 },
+          { "name": "Ceviche de camarón", "margin": 61 },
+          { "name": "Cazuela", "margin": 54 }
+        ],
+        "charts": [
+          "Evolución de ventas",
+          "Ventas por categoría",
+          "Rentabilidad por plato",
+          "Variación de precios de materias primas",
+          "Productos más vendidos"
+        ],
+        "disclaimer": "Información simulada para ilustrar las capacidades de la plataforma. El margen sobre ingredientes no representa la utilidad neta del restaurante."
+      },
+      "benefits": [
+        "Centralización de la información",
+        "Reducción de registros manuales",
+        "Mayor control de inventario",
+        "Identificación de mermas y diferencias",
+        "Conocimiento del costo real de los ingredientes",
+        "Mejor control de los márgenes por plato",
+        "Optimización de los procesos de compras",
+        "Información disponible para la toma de decisiones",
+        "Plataforma adaptable a las necesidades del negocio"
+      ],
+      "implementation": {
+        "estimated_duration_weeks": 12,
+        "phases": [
+          { "phase": 1, "weeks": "1-2", "title": "Levantamiento y planificación", "description": "Definición de requerimientos, procesos y configuración inicial." },
+          { "phase": 2, "weeks": "3-4", "title": "Compras e inventario", "description": "Habilitación de compras, inventario y registro inteligente mediante WhatsApp." },
+          { "phase": 3, "weeks": "5-6", "title": "Recetas y costos", "description": "Configuración de ingredientes, recetas, proveedores y cálculo de costos." },
+          { "phase": 4, "weeks": "7-10", "title": "Operación POS", "description": "Implementación de ventas, caja, mesas y comandas." },
+          { "phase": 5, "weeks": "11-12", "title": "Analítica y puesta en producción", "description": "Indicadores, pruebas, capacitación y validación operativa." },
+          { "phase": 6, "weeks": "Continua", "title": "Evolución de la plataforma", "description": "Mantenimiento y mejoras dentro del alcance contratado." }
+        ],
+        "disclaimer": "Cronograma referencial sujeto a la validación de requerimientos, disponibilidad de información y aprobación de cada fase."
+      },
+      "pricing": {
+        "implementation_fee": 350,
+        "monthly_subscription": 149,
+        "first_payment_total_reference": 499,
+        "first_year_total": 2138,
+        "tax_included": false,
+        "included_services": [
+          "Licencia de uso de la plataforma UNYX",
+          "Hosting e infraestructura tecnológica",
+          "Almacenamiento de información",
+          "Respaldos de información",
+          "Inteligencia artificial dentro del plan contratado",
+          "WhatsApp API dentro del plan contratado",
+          "Mantenimiento preventivo y correctivo",
+          "Actualizaciones de seguridad",
+          "Mejoras dentro del alcance contratado",
+          "Soporte técnico remoto",
+          "Capacitación inicial"
+        ],
+        "usage_limits": {
+          "branches": 1,
+          "platform_users": 10,
+          "monthly_ai_purchase_records": 500,
+          "whatsapp_numbers": 1,
+          "monthly_remote_support_hours": 2
+        }
+      }
+    },
+    "proposal_2": {
+      "id": "crm_ai",
+      "name": "Asistente Virtual de Ventas y Delivery",
+      "short_name": "UNYX IA + Kommo CRM",
+      "tagline": "Convierte cada conversación en una oportunidad de venta.",
+      "description": "Solución de inteligencia artificial integrada con WhatsApp y Kommo CRM para automatizar la atención al cliente, recibir pedidos, gestionar delivery y centralizar las conversaciones comerciales.",
+      "objective": "Mejorar la experiencia del cliente, reducir los tiempos de respuesta y automatizar la recepción y gestión de pedidos.",
+      "operational_model": "Complementar el sistema gastronómico existente sin requerir su sustitución.",
+      "modules": [
+        {
+          "id": "virtual_assistant",
+          "name": "Asistente virtual con IA",
+          "icon": "bot",
+          "features": [
+            "Atención automatizada 24/7",
+            "Procesamiento de lenguaje natural",
+            "Interpretación de mensajes y audios",
+            "Respuestas contextualizadas",
+            "Identidad y tono de comunicación personalizados",
+            "Derivación a atención humana"
+          ]
+        },
+        {
+          "id": "digital_menu",
+          "name": "Menú digital inteligente",
+          "icon": "book-open",
+          "features": [
+            "Presentación de platos",
+            "Fotografías y descripciones",
+            "Consulta de precios",
+            "Recomendaciones personalizadas",
+            "Sugerencias de bebidas y acompañantes",
+            "Comunicación de promociones vigentes",
+            "Consulta de disponibilidad según información actualizada"
+          ]
+        },
+        {
+          "id": "orders",
+          "name": "Gestión automatizada de pedidos",
+          "icon": "shopping-bag",
+          "features": [
+            "Recepción de pedidos mediante WhatsApp",
+            "Identificación de productos y cantidades",
+            "Gestión de observaciones",
+            "Confirmación del pedido",
+            "Cálculo del valor del pedido",
+            "Registro de datos del cliente",
+            "Comunicación de métodos de pago",
+            "Recepción de comprobantes para validación",
+            "Envío de pedidos estructurados al personal"
+          ]
+        },
+        {
+          "id": "delivery",
+          "name": "Gestión de delivery",
+          "icon": "bike",
+          "features": [
+            "Pedidos a domicilio",
+            "Pedidos para retiro en local",
+            "Registro de dirección",
+            "Recepción de ubicación",
+            "Registro de referencias",
+            "Validación de cobertura según reglas del restaurante",
+            "Comunicación de costos de entrega",
+            "Seguimiento según estados disponibles"
+          ]
+        },
+        {
+          "id": "faq",
+          "name": "Preguntas frecuentes",
+          "icon": "message-circle-question",
+          "features": [
+            "Horarios de atención",
+            "Ubicación del restaurante",
+            "Métodos de pago",
+            "Promociones",
+            "Cobertura de delivery",
+            "Información general de servicios",
+            "Políticas de atención"
+          ]
+        },
+        {
+          "id": "crm",
+          "name": "Kommo CRM",
+          "icon": "contact",
+          "features": [
+            "Centralización de conversaciones",
+            "Historial de clientes",
+            "Embudo comercial personalizado",
+            "Seguimiento de pedidos",
+            "Asignación de conversaciones",
+            "Identificación de clientes recurrentes",
+            "Recuperación de conversaciones pendientes",
+            "Derivación a colaboradores",
+            "Indicadores comerciales"
+          ]
+        },
+        {
+          "id": "knowledge_base",
+          "name": "Administración de conocimiento",
+          "icon": "database",
+          "features": [
+            "Actualización de menú",
+            "Actualización de precios",
+            "Administración de promociones",
+            "Gestión de disponibilidad",
+            "Actualización de horarios",
+            "Administración de preguntas frecuentes",
+            "Configuración de información comercial",
+            "Actualización sin modificar directamente la programación de la IA"
+          ]
+        },
+        {
+          "id": "restaurant_pe_integration",
+          "name": "Integración con Restaurante PE",
+          "icon": "plug",
+          "conditional": true,
+          "features": [
+            "Evaluación de mecanismos de integración disponibles",
+            "Consulta de menú y precios cuando sea técnicamente posible",
+            "Consulta de disponibilidad cuando sea técnicamente posible",
+            "Transferencia de pedidos confirmados cuando sea técnicamente posible",
+            "Consulta de estados de pedidos cuando sea técnicamente posible"
+          ]
+        }
+      ],
+      "customer_experience_demo": {
+        "title": "Así atenderá la IA a tus clientes",
+        "subtitle": "Una experiencia de compra natural, rápida y personalizada.",
+        "simulation_only": true,
+        "messages": [
+          { "sender": "customer", "message": "Hola, quisiera pedir algo para almorzar." },
+          { "sender": "assistant", "message": "¡Hola! Bienvenido a Barbosa Guayaca. ¿Te gustaría conocer nuestro menú o ya tienes algún plato en mente?" },
+          { "sender": "customer", "message": "Quiero dos ceviches de camarón y un arroz marinero." },
+          { "sender": "assistant", "message": "¡Excelente elección! Tu pedido incluye 2 ceviches de camarón y 1 arroz marinero. ¿Deseas recibirlo a domicilio o retirarlo en nuestro local?" },
+          { "sender": "customer", "message": "A domicilio, por favor." },
+          { "sender": "assistant", "message": "Perfecto. Compárteme tu ubicación o dirección de entrega para continuar con tu pedido." },
+          { "sender": "customer", "message": "Te comparto mi ubicación." },
+          { "sender": "assistant", "message": "Gracias. Vamos a verificar la cobertura y disponibilidad para confirmar tu pedido." }
+        ]
+      },
+      "crm_pipeline": {
+        "title": "Controla cada pedido desde un solo lugar",
+        "view": "Kanban",
+        "stages": [
+          { "id": 1, "name": "Nueva conversación", "description": "Ingreso automático desde WhatsApp", "color": "#64748B" },
+          { "id": 2, "name": "Atención con IA", "description": "Consultas, menú y recomendaciones", "color": "#8B5CF6" },
+          { "id": 3, "name": "Pedido en proceso", "description": "Selección de platos y datos de entrega", "color": "#3B82F6" },
+          { "id": 4, "name": "Pendiente de confirmación", "description": "Validación de disponibilidad y pago", "color": "#F59E0B" },
+          { "id": 5, "name": "Pedido confirmado", "description": "Transferencia a la operación del restaurante", "color": "#0891B2" },
+          { "id": 6, "name": "Preparación y despacho", "description": "Seguimiento del pedido", "color": "#2563EB" },
+          { "id": 7, "name": "Pedido finalizado", "description": "Historial comercial del cliente", "color": "#16A34A" }
+        ]
+      },
+      "restaurant_pe_integration": {
+        "title": "Potenciamos tu sistema actual",
+        "description": "La solución busca complementar Restaurante PE mediante los mecanismos de integración disponibles, reduciendo la duplicidad de registros.",
+        "technical_status": "Pendiente de evaluación técnica",
+        "integration_targets": [
+          { "name": "Menú y precios", "objective": "Consultar información comercial actualizada" },
+          { "name": "Disponibilidad", "objective": "Evitar pedidos de productos no disponibles" },
+          { "name": "Pedidos", "objective": "Transferir pedidos confirmados al sistema gastronómico" },
+          { "name": "Estados", "objective": "Comunicar avances de preparación y despacho" }
+        ],
+        "primary_architecture": ["Cliente", "WhatsApp Business API", "Asistente virtual UNYX", "Kommo CRM", "Capa de integración", "Restaurante PE"],
+        "alternative_architecture": ["Cliente", "WhatsApp Business API", "Asistente virtual UNYX", "Kommo CRM", "Pedido estructurado", "Validación del personal", "Registro en Restaurante PE"],
+        "requirements": [
+          "Disponibilidad de API u otro mecanismo autorizado de integración",
+          "Documentación técnica",
+          "Credenciales y permisos correspondientes",
+          "Colaboración del proveedor del sistema cuando sea necesaria"
+        ],
+        "disclaimer": "La integración directa con Restaurante PE está sujeta a viabilidad técnica, permisos y mecanismos de acceso proporcionados por su proveedor. Si no existe una integración compatible, se habilitará un flujo alternativo de gestión de pedidos desde Kommo CRM. Las integraciones extraordinarias y los cargos de terceros requerirán aprobación previa."
+      },
+      "benefits": [
+        "Atención automatizada durante las 24 horas",
+        "Reducción de tiempos de respuesta",
+        "Menor carga operativa para el personal",
+        "Recepción de pedidos de forma organizada",
+        "Reducción de errores de comunicación",
+        "Centralización de clientes y conversaciones",
+        "Mejor seguimiento de pedidos",
+        "Oportunidades de venta complementaria",
+        "Continuidad del sistema gastronómico actual"
+      ],
+      "implementation": {
+        "estimated_duration_weeks": 6,
+        "phases": [
+          { "phase": 1, "weeks": "1", "title": "Levantamiento comercial", "description": "Definición de procesos, menú y reglas de atención." },
+          { "phase": 2, "weeks": "1-2", "title": "Configuración CRM y WhatsApp", "description": "Configuración de canales, usuarios y embudo comercial." },
+          { "phase": 3, "weeks": "2-3", "title": "Inteligencia artificial", "description": "Configuración del asistente y plataforma de conocimiento." },
+          { "phase": 4, "weeks": "3-4", "title": "Pedidos y delivery", "description": "Automatización de recepción y gestión de pedidos." },
+          { "phase": 5, "weeks": "4-5", "title": "Evaluación de integración", "description": "Validación técnica de Restaurante PE y configuración del flujo viable." },
+          { "phase": 6, "weeks": "5-6", "title": "Puesta en producción", "description": "Pruebas, capacitación y habilitación del asistente." }
+        ],
+        "disclaimer": "Cronograma referencial sujeto a disponibilidad de información, aprobaciones de Meta y viabilidad de integración."
+      },
+      "pricing": {
+        "implementation_fee": 250,
+        "monthly_subscription": 129,
+        "first_payment_total_reference": 379,
+        "first_year_total": 1798,
+        "tax_included": false,
+        "included_services": [
+          "Asistente virtual personalizado",
+          "Licencia Kommo CRM para un usuario",
+          "Configuración del embudo comercial",
+          "WhatsApp Business API dentro del plan contratado",
+          "Consumo de inteligencia artificial dentro del plan contratado",
+          "Hosting e infraestructura",
+          "Plataforma de administración de conocimiento",
+          "Mantenimiento y actualizaciones",
+          "Soporte técnico remoto",
+          "Capacitación inicial"
+        ],
+        "usage_limits": {
+          "branches": 1,
+          "kommo_users": 1,
+          "monthly_ai_conversations": 1500,
+          "whatsapp_numbers": 1,
+          "monthly_remote_support_hours": 2
+        }
+      }
+    },
+    "combined_proposal": {
+      "id": "complete_solution",
+      "name": "Transformación Digital Integral",
+      "short_name": "UNYX Gastronomy 360",
+      "tagline": "Desde la compra de ingredientes hasta la entrega del pedido.",
+      "description": "Contratación conjunta del sistema integral de gestión gastronómica y el asistente virtual comercial, conectando la operación interna con la atención al cliente.",
+      "optional": true,
+      "includes": [
+        "Todos los módulos de la propuesta POS + IA",
+        "Todos los módulos de la propuesta IA + Kommo CRM",
+        "Compras inteligentes mediante WhatsApp",
+        "Gestión de inventario y recetas",
+        "Control de ventas y rentabilidad",
+        "Asistente virtual para clientes",
+        "Automatización de pedidos y delivery",
+        "Gestión comercial mediante Kommo CRM",
+        "Integración progresiva entre los módulos UNYX",
+        "Infraestructura y mantenimiento centralizados"
+      ],
+      "future_integrated_workflow": [
+        "El cliente realiza un pedido mediante WhatsApp",
+        "La inteligencia artificial interpreta el pedido",
+        "Se valida disponibilidad y condiciones de pago",
+        "El pedido confirmado ingresa al POS UNYX",
+        "Se genera la comanda para cocina",
+        "Se registra la venta",
+        "Se actualiza el inventario según las recetas",
+        "Se actualizan los indicadores de ventas y costos",
+        "Se comunica el estado disponible al cliente"
+      ],
+      "pricing": {
+        "regular_implementation_fee": 600,
+        "implementation_fee": 500,
+        "regular_monthly_subscription": 278,
+        "monthly_subscription": 249,
+        "first_payment_total_reference": 749,
+        "implementation_savings": 100,
+        "monthly_savings": 29,
+        "first_year_total": 3488,
+        "first_year_savings": 448,
+        "tax_included": false
+      },
+      "disclaimer": "La integración completa entre los módulos se habilitará progresivamente conforme al cronograma de desarrollo y validación."
+    }
+  },
+  "comparison": {
+    "title": "Encuentra la solución ideal para tu restaurante",
+    "columns": ["POS + IA", "IA + Kommo CRM", "Solución integral"],
+    "features": [
+      { "name": "Punto de venta propio", "pos_ai": true, "crm_ai": false, "complete_solution": true },
+      { "name": "Gestión de caja y mesas", "pos_ai": true, "crm_ai": false, "complete_solution": true },
+      { "name": "Control de inventario", "pos_ai": true, "crm_ai": false, "complete_solution": true },
+      { "name": "Recetas y costos", "pos_ai": true, "crm_ai": false, "complete_solution": true },
+      { "name": "Compras inteligentes por WhatsApp", "pos_ai": true, "crm_ai": false, "complete_solution": true },
+      { "name": "Análisis de rentabilidad", "pos_ai": true, "crm_ai": false, "complete_solution": true },
+      { "name": "Asistente virtual comercial", "pos_ai": false, "crm_ai": true, "complete_solution": true },
+      { "name": "Automatización de delivery", "pos_ai": false, "crm_ai": true, "complete_solution": true },
+      { "name": "Kommo CRM", "pos_ai": false, "crm_ai": true, "complete_solution": true },
+      { "name": "Integración con Restaurante PE", "pos_ai": "Transición operativa", "crm_ai": "Sujeta a viabilidad", "complete_solution": "Según estrategia de transición" },
+      { "name": "Desarrollo personalizado", "pos_ai": true, "crm_ai": true, "complete_solution": true },
+      { "name": "Hosting y mantenimiento", "pos_ai": true, "crm_ai": true, "complete_solution": true },
+      { "name": "Implementación inicial", "pos_ai": 350, "crm_ai": 250, "complete_solution": 500, "format": "currency" },
+      { "name": "Suscripción mensual", "pos_ai": 149, "crm_ai": 129, "complete_solution": 249, "format": "currency" }
+    ]
+  },
+  "commercial_conditions": {
+    "contract_model": "Suscripción de software y servicios tecnológicos",
+    "minimum_contract_months": 12,
+    "implementation_payment": {
+      "initial_percentage": 50,
+      "first_operational_release_percentage": 50
+    },
+    "monthly_payment": "Anticipado desde la habilitación del primer módulo operativo",
+    "initial_scope": "Una sucursal",
+    "software_ownership": "UNYX SOLUTIONS S.A.S.",
+    "customer_data_ownership": "Barbosa Guayaca",
+    "support": "Soporte remoto en horario laboral dentro del plan contratado",
+    "training": "Capacitación inicial incluida",
+    "maintenance": "Mantenimiento correctivo, preventivo, actualizaciones de seguridad y mejoras dentro del alcance contratado",
+    "additional_development": "Los nuevos módulos o requerimientos fuera del alcance inicial serán evaluados y cotizados por separado.",
+    "consumption_policy": {
+      "description": "La mensualidad incluye los servicios de infraestructura, inteligencia artificial y WhatsApp necesarios para operar dentro de los límites contratados.",
+      "fair_use": true,
+      "excess_usage": "En caso de superar los límites operativos o de consumo del plan, UNYX notificará previamente al cliente para evaluar una ampliación.",
+      "automatic_extra_charges": false,
+      "mass_marketing_campaigns_included": false,
+      "display_internal_provider_budgets": false
+    },
+    "exclusions": [
+      "Equipos físicos",
+      "Computadoras",
+      "Impresoras térmicas",
+      "Pantallas de cocina",
+      "Terminales POS físicas",
+      "Servicios de facturación electrónica de terceros",
+      "Integraciones extraordinarias no contempladas en el alcance",
+      "Licencias adicionales de Kommo CRM",
+      "Comisiones de pasarelas de pago",
+      "Campañas masivas de marketing mediante WhatsApp",
+      "Soporte presencial no contratado"
+    ],
+    "taxes": {
+      "included": false,
+      "reference_iva_percentage": 15,
+      "display_text": "Todos los valores indicados son más IVA.",
+      "editable": true
+    },
+    "scope_validation": "El alcance definitivo será establecido mediante el levantamiento de requerimientos y la aceptación comercial.",
+    "electronic_invoicing": "Los requerimientos de facturación electrónica y cumplimiento tributario deberán validarse antes de la puesta en producción del POS."
+  },
+  "presentation": {
+    "title": "Barbosa Guayaca - Transformación Digital",
+    "subtitle": "Soluciones tecnológicas diseñadas para evolucionar contigo.",
+    "estimated_duration_minutes": 25,
+    "slides": [
+      { "number": 1, "id": "cover", "title": "El futuro de la gestión gastronómica", "subtitle": "Propuesta de transformación digital para Barbosa Guayaca", "content": ["UNYX Solutions", "Software personalizado", "Inteligencia artificial", "Automatización"] },
+      { "number": 2, "id": "opportunity", "title": "Una nueva forma de gestionar tu restaurante", "content": ["Centralizar la información operativa", "Reducir procesos manuales", "Mejorar el control de compras e inventario", "Conocer los costos de preparación", "Automatizar la atención al cliente", "Optimizar la gestión de pedidos"] },
+      { "number": 3, "id": "solutions_overview", "title": "Dos soluciones, un mismo objetivo", "subtitle": "Tecnología que se adapta a tu negocio", "show_pricing": false },
+      { "number": 4, "id": "pos_intro", "title": "Propuesta 01", "subtitle": "Sistema Integral de Gestión Gastronómica" },
+      { "number": 5, "id": "pos_ecosystem", "title": "Todo tu restaurante conectado" },
+      { "number": 6, "id": "pos_operations", "title": "Una operación más organizada" },
+      { "number": 7, "id": "inventory_recipes", "title": "Controla cada ingrediente", "subtitle": "Relaciona las compras, las recetas y las ventas." },
+      { "number": 8, "id": "purchase_ai_intro", "title": "¿Y si registrar una compra fuera tan fácil como enviar un audio?", "subtitle": "Inteligencia artificial aplicada a la operación diaria." },
+      { "number": 9, "id": "purchase_ai_demo", "title": "Compras inteligentes en acción", "interactive": true },
+      { "number": 10, "id": "purchase_ai_workflow", "title": "De WhatsApp a tu inventario" },
+      { "number": 11, "id": "analytics", "title": "Información para tomar mejores decisiones", "show_simulation_disclaimer": true },
+      { "number": 12, "id": "pos_roadmap", "title": "Una implementación progresiva", "subtitle": "Tu restaurante continúa operando mientras desarrollamos la solución." },
+      { "number": 13, "id": "pos_pricing", "title": "Tu inversión en una gestión más inteligente", "highlight_monthly_price": true, "show_implementation_price": true, "show_taxes": true },
+      { "number": 14, "id": "crm_intro", "title": "Propuesta 02", "subtitle": "Asistente Virtual de Ventas y Delivery" },
+      { "number": 15, "id": "crm_capabilities", "title": "Tu restaurante disponible en cada conversación" },
+      { "number": 16, "id": "customer_demo", "title": "Así comprarán tus clientes", "interactive": true },
+      { "number": 17, "id": "crm_pipeline", "title": "Cada pedido bajo control", "subtitle": "Kommo CRM centraliza las conversaciones y el seguimiento.", "interactive": true },
+      { "number": 18, "id": "knowledge_management", "title": "Una IA que conoce tu restaurante", "subtitle": "Actualiza la información comercial desde una plataforma administrativa." },
+      { "number": 19, "id": "restaurant_pe", "title": "Conectamos la inteligencia artificial con tu operación", "subtitle": "Integración con Restaurante PE según viabilidad técnica.", "show_integration_disclaimer": true },
+      { "number": 20, "id": "crm_roadmap", "title": "De la planificación a la atención automatizada" },
+      { "number": 21, "id": "crm_pricing", "title": "Tu inversión en atención y ventas automatizadas", "highlight_monthly_price": true, "show_implementation_price": true, "show_taxes": true },
+      { "number": 22, "id": "comparison", "title": "¿Qué solución se adapta mejor a tu negocio?", "show_pricing": true },
+      { "number": 23, "id": "combined_solution", "title": "Una transformación digital completa", "subtitle": "Conecta la operación interna con la experiencia de tus clientes." },
+      { "number": 24, "id": "combined_pricing", "title": "Transformación Digital Integral", "subtitle": "Dos soluciones trabajando como un solo ecosistema.", "show_original_price": true, "show_discounted_price": true, "show_annual_savings": true },
+      { "number": 25, "id": "pricing_calculator", "title": "Planifica tu inversión", "interactive": true },
+      { "number": 26, "id": "managed_services", "title": "Nosotros gestionamos la tecnología. Tú gestionas tu negocio.", "footer": "Servicios incluidos dentro de los límites y alcance del plan contratado." },
+      { "number": 27, "id": "commercial_conditions", "title": "Condiciones comerciales", "show_usage_limits": true, "show_exclusions": true },
+      { "number": 28, "id": "closing", "title": "El siguiente paso hacia un restaurante más inteligente", "subtitle": "Construyamos juntos una solución que evolucione con Barbosa Guayaca.", "next_steps": ["Selección de la solución", "Levantamiento de requerimientos", "Validación del alcance", "Inicio de implementación"], "call_to_action": "Comencemos la transformación digital" }
+    ]
+  },
+  "pricing_calculator": {
+    "enabled": true,
+    "title": "Calcula tu inversión",
+    "plans": [
+      { "id": "pos_ai", "name": "POS + IA", "implementation": 350, "monthly": 149 },
+      { "id": "crm_ai", "name": "IA + Kommo CRM", "implementation": 250, "monthly": 129 },
+      { "id": "complete_solution", "name": "Solución integral", "implementation": 500, "monthly": 249 }
+    ],
+    "period_options_months": [12, 24, 36],
+    "default_period_months": 12,
+    "default_tax_percentage": 15,
+    "allow_tax_toggle": true,
+    "display_fields": [
+      "Plan seleccionado",
+      "Implementación inicial",
+      "Anticipo de implementación",
+      "Saldo de implementación",
+      "Mensualidad",
+      "IVA",
+      "Inversión total del período",
+      "Ahorro por contratación conjunta"
+    ],
+    "disclaimer": "Proyección referencial calculada sobre mensualidades efectivamente contratadas. No representa un calendario de facturación ni incluye servicios adicionales."
+  }
+}

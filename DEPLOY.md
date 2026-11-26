@@ -28,6 +28,33 @@ No reutilices valores de otros proyectos sin verificarlos. El compose de Barbosa
 publica únicamente el frontend a través de Traefik; el backend y PostgreSQL quedan en
 redes internas.
 
+### Caso especial: Traefik con `network_mode: host`
+
+Si el contenedor de Traefik solo muestra la red `host`:
+
+```bash
+docker inspect traefik-traefik-1 \
+  --format '{{range $name, $_ := .NetworkSettings.Networks}}{{$name}}{{"\n"}}{{end}}'
+# host
+```
+
+entonces no existe una red Docker compartida con Traefik. En ese caso, crear la red
+externa `traefik` solo como red de servicio del contenedor:
+
+```bash
+docker network create traefik
+```
+
+Traefik, al correr en la red del host, puede alcanzar el contenedor por la IP de esa
+red y aplicar los labels normalmente. No es necesario conectar `traefik-traefik-1` a
+la red. Mantener:
+
+```dotenv
+TRAEFIK_NETWORK=traefik
+TRAEFIK_ENTRYPOINT=websecure
+TRAEFIK_CERTRESOLVER=letsencrypt
+```
+
 ## 3. Preparar el entorno en el VPS
 
 ```bash

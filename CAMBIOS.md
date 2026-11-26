@@ -73,6 +73,20 @@
 | `apps/frontend/nginx.conf` | Proxy `/api` al backend interno de Barbosa |
 | `apps/frontend/.env.example` | Variables de la demo |
 
+## Presentación comercial (nueva)
+
+| Archivo | Propósito |
+|---|---|
+| `apps/frontend/src/modules/commercial-proposal/config/barbosaCommercialProposal.json` | Textos, precios, propuestas, comparador, condiciones y calculadora centralizados |
+| `apps/frontend/src/modules/commercial-proposal/pages/CommercialPresentationPage.tsx` | Navegación de 28 diapositivas, teclado, touch, índice, fullscreen e impresión |
+| `apps/frontend/src/modules/commercial-proposal/components/` | Slides, simuladores, comparador, calculadora, dashboard y diagramas |
+| `apps/frontend/src/modules/commercial-proposal/commercial-proposal.css` | Estilos de presentación y reglas de impresión/PDF |
+| `apps/frontend/src/modules/commercial-proposal/utils/calculator.ts` | Fórmulas comerciales y formato de moneda |
+| `apps/frontend/src/modules/commercial-proposal/utils/calculator.test.ts` | Pruebas de cálculos y ahorro integral |
+| `apps/frontend/src/app/router.tsx` | `/` y `/propuesta-comercial` públicas; dashboard/compras protegidos |
+
+La presentación no requiere login. El demo de compras continúa protegido en `/login`,
+`/dashboard` y `/compras`.
 ## Workspace, Docker y documentación
 
 | Archivo | Cambio |
