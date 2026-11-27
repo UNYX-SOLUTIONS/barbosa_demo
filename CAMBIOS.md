@@ -87,6 +87,19 @@
 
 La presentación no requiere login. El demo de compras continúa protegido en `/login`,
 `/dashboard` y `/compras`.
+### Landing comercial
+
+| Archivo | Propósito |
+|---|---|
+| `apps/frontend/src/modules/commercial-proposal/pages/CommercialLandingPage.tsx` | Landing pública de scroll con header sticky, CTAs y secciones |
+| `apps/frontend/src/modules/commercial-proposal/components/landing/LandingSections.tsx` | Hero, soluciones, POS, compras IA, inventario y pricing |
+| `apps/frontend/src/modules/commercial-proposal/components/landing/LandingClosing.tsx` | CRM, solución integral, comparador, calculadora, condiciones y cierre |
+| `apps/frontend/src/modules/commercial-proposal/components/landing/Reveal.tsx` | Animaciones de aparición y activación de demos en viewport |
+| `apps/frontend/src/modules/commercial-proposal/commercial-proposal.css` | Estilos de landing, presentación e impresión |
+| `apps/frontend/src/app/router.tsx` | `/` landing pública; `/propuesta-comercial` presentación; demo protegido |
+
+La presentación de 28 diapositivas se mantiene como modo exposición. El demo operativo
+continúa en `/login`, `/dashboard` y `/compras`.
 ## Workspace, Docker y documentación
 
 | Archivo | Cambio |

@@ -34,8 +34,8 @@ export default function InventoryFlow() {
   const ActiveIcon = active.icon;
 
   return (
-    <div className="grid gap-4 xl:grid-cols-[1.05fr_0.95fr]">
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+    <div className="grid min-w-0 gap-4 xl:grid-cols-[1.05fr_0.95fr]">
+      <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
         <div className="flex items-center justify-between gap-2">
           <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
             Flujo operativo
@@ -89,8 +89,8 @@ export default function InventoryFlow() {
         </div>
       </div>
 
-      <div className="space-y-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="min-w-0 space-y-3">
+        <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
           <div className="flex items-center justify-between">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
@@ -103,7 +103,7 @@ export default function InventoryFlow() {
             <Pill tone="amber">Datos simulados</Pill>
           </div>
 
-          <div className="mt-3 overflow-x-auto">
+          <div className="mt-3 max-w-full overflow-x-auto">
             <table className="w-full min-w-[360px] text-left text-xs">
               <thead className="border-b border-slate-200 text-[10px] uppercase tracking-wide text-slate-500">
                 <tr>

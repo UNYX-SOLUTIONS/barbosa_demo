@@ -37,7 +37,7 @@ export default function ProposalComparison({
 }) {
   return (
     <div className="space-y-4">
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="max-w-full overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
         <table className="w-full min-w-[760px] border-collapse text-left">
           <thead>
             <tr className="border-b border-slate-200 bg-slate-50">

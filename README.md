@@ -1,8 +1,9 @@
-# Barbosa Guayaca — Demo de Gestión de Compras
+# Barbosa Guayaca — Transformación Digital y Compras
 
 Aplicación independiente construida a partir del workspace de UNYX ERP. Incluye:
 
-- **Presentación comercial interactiva** (`/` y `/propuesta-comercial`) — pública, sin login.
+- **Landing comercial interactiva** (`/`) — pública, sin login.
+- **Presentación completa de 28 diapositivas** (`/propuesta-comercial`) — para exposiciones en vivo.
 - **Demo operativa protegida**: **Dashboard** (`/dashboard`) y **Compras** (`/compras`).
 
 Arquitectura de esta demo:
@@ -25,14 +26,18 @@ nueva y exclusiva** (`barbosa_demo`); no se leen ni migran datos del ERP origina
 
 ## Presentación comercial
 
-La landing comercial está en `/` y `/propuesta-comercial` y no requiere autenticación.
-Incluye 28 diapositivas navegables con teclado, touch, índice, pantalla completa e
-impresión/PDF, además de simuladores de compras por WhatsApp, atención al cliente,
-CRM Kanban, comparador y calculadora de inversión.
+La landing comercial está en `/` y no requiere autenticación. Es una página de scroll
+con navegación sticky, hero, soluciones, demos interactivas, comparador, calculadora de
+inversión y condiciones comerciales.
+
+La presentación completa de 28 diapositivas se conserva en `/propuesta-comercial`, con
+navegación por teclado/touch, índice, pantalla completa e impresión/PDF de una diapositiva
+por página.
 
 - Configuración editable: `apps/frontend/src/modules/commercial-proposal/config/barbosaCommercialProposal.json`
-- Módulo: `apps/frontend/src/modules/commercial-proposal/`
-- Salida PDF: botón **Guardar como PDF** o **Descargar propuesta**.
+- Landing: `apps/frontend/src/modules/commercial-proposal/pages/CommercialLandingPage.tsx`
+- Presentación: `apps/frontend/src/modules/commercial-proposal/pages/CommercialPresentationPage.tsx`
+- Salida PDF: abrir `/propuesta-comercial` y usar **Guardar como PDF**.
 - El acceso operativo sigue en `/login`; `/dashboard` y `/compras` mantienen su protección.
 ## Requisitos
 

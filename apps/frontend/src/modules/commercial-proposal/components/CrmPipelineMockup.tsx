@@ -38,7 +38,7 @@ export default function CrmPipelineMockup({ pipeline }: { pipeline: CrmPipeline 
         </div>
       </div>
 
-      <div className="proposal-scrollbar overflow-x-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+      <div className="proposal-scrollbar max-w-full overflow-x-auto rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
         <div className="flex min-w-[1080px] gap-2">
           {pipeline.stages.map((stage, index) => {
             const isCurrent = index === stageIndex;

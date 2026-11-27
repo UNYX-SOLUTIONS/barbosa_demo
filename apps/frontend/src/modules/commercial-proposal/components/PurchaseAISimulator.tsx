@@ -78,8 +78,8 @@ export default function PurchaseAISimulator({ demo }: { demo: PurchaseAIDemo }) 
         <Pill tone="amber">Demostración · datos simulados</Pill>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[0.9fr_1.1fr]">
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="grid min-w-0 gap-4 xl:grid-cols-[0.9fr_1.1fr]">
+        <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
           <div className="mb-3 flex flex-wrap gap-2" role="tablist" aria-label="Formato de entrada">
             {(demo.input_methods as InputMethod[]).map((item) => {
               const Icon = methodIcons[item] ?? MessageSquareText;
@@ -215,7 +215,7 @@ export default function PurchaseAISimulator({ demo }: { demo: PurchaseAIDemo }) 
           </WhatsAppFrame>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+        <div className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
           <div className="mb-3 flex items-center justify-between gap-2">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-500">
@@ -230,7 +230,7 @@ export default function PurchaseAISimulator({ demo }: { demo: PurchaseAIDemo }) 
             </Pill>
           </div>
 
-          <div className="overflow-x-auto rounded-xl border border-slate-200">
+          <div className="max-w-full overflow-x-auto rounded-xl border border-slate-200">
             <table className="w-full min-w-[520px] border-collapse text-left text-xs">
               <thead className="bg-slate-50 text-[10px] uppercase tracking-wide text-slate-500">
                 <tr>

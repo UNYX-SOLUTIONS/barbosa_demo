@@ -10,6 +10,9 @@ const ComprasDashboardPage = lazy(
   () => import("@/modules/compras/pages/ComprasDashboardPage")
 );
 const ComprasPage = lazy(() => import("@/modules/compras/pages/ComprasPage"));
+const CommercialLandingPage = lazy(
+  () => import("@/modules/commercial-proposal/pages/CommercialLandingPage")
+);
 const CommercialPresentationPage = lazy(
   () => import("@/modules/commercial-proposal/pages/CommercialPresentationPage")
 );
@@ -40,7 +43,7 @@ export const router = createBrowserRouter([
   },
   {
     path: "/",
-    element: withSuspense(CommercialPresentationPage),
+    element: withSuspense(CommercialLandingPage),
   },
   {
     element: (

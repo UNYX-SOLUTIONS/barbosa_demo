@@ -162,3 +162,32 @@
     box-shadow: none !important;
   }
 }
+
+.landing-root {
+  background: #f7f9fc;
+}
+
+.landing-anchor {
+  scroll-margin-top: 88px;
+}
+
+.landing-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 0.55s ease,
+    transform 0.55s ease;
+}
+
+.landing-reveal.landing-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
