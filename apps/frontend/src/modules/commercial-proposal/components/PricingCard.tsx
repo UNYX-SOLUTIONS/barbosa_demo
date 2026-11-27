@@ -30,6 +30,7 @@ export default function PricingCard({
   pricing,
   tone = "blue",
   onSelect,
+  badge = "Plan recomendado",
 }: {
   planId: PlanId;
   name: string;
@@ -37,6 +38,7 @@ export default function PricingCard({
   pricing: ProposalPricing;
   tone?: "blue" | "teal";
   onSelect: (plan: PlanId) => void;
+  badge?: string;
 }) {
   return (
     <div
@@ -60,7 +62,7 @@ export default function PricingCard({
           <div>
             <Pill tone={tone === "blue" ? "teal" : "green"}>
               <Sparkles className="h-3 w-3" aria-hidden="true" />
-              Plan recomendado
+              {badge}
             </Pill>
             <h3 className="mt-3 font-display text-2xl font-bold text-slate-950">{name}</h3>
             <p className="mt-1 text-xs text-slate-600">{tagline}</p>

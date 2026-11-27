@@ -95,6 +95,8 @@ function slideComponent(index: number, activeIndex: number, handlers: {
   selectPlan: (plan: PlanId) => void;
   print: () => void;
   selectedPlan: PlanId;
+  selectedTierId: string;
+  onSelectTier: (tierId: string) => void;
 }) {
   const slide = slides[index];
   if (!slide) return null;
@@ -141,7 +143,13 @@ function slideComponent(index: number, activeIndex: number, handlers: {
     case "crm_roadmap":
       return <CrmRoadmapSlide />;
     case "crm_pricing":
-      return <CrmPricingSlide onSelectPlan={handlers.selectPlan} />;
+      return (
+        <CrmPricingSlide
+          onSelectPlan={handlers.selectPlan}
+          selectedTierId={handlers.selectedTierId}
+          onSelectTier={handlers.onSelectTier}
+        />
+      );
     case "comparison":
       return <ComparisonSlide onSelectPlan={handlers.selectPlan} />;
     case "combined_solution":
@@ -154,6 +162,8 @@ function slideComponent(index: number, activeIndex: number, handlers: {
           config={commercialProposal.pricing_calculator}
           selectedPlan={handlers.selectedPlan}
           onSelectPlan={handlers.selectPlan}
+          selectedTierId={handlers.selectedTierId}
+          onSelectTier={handlers.onSelectTier}
         />
       );
     case "managed_services":
@@ -178,6 +188,7 @@ export default function CommercialPresentationPage() {
   const [indexOpen, setIndexOpen] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<PlanId>("complete_solution");
+  const [selectedTierId, setSelectedTierId] = useState("restaurant");
   const touchStartX = useRef<number | null>(null);
 
   const current = slides[activeIndex];
@@ -361,6 +372,8 @@ export default function CommercialPresentationPage() {
               selectPlan,
               print,
               selectedPlan,
+              selectedTierId,
+              onSelectTier: setSelectedTierId,
             })}
           </section>
         ))}

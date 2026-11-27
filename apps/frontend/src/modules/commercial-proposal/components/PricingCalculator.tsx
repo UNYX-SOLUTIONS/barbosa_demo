@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 
 import type { CalculatorConfig, CalculatorPlan, PlanId } from "@/modules/commercial-proposal/types";
+import { effectiveCalculatorPlans } from "@/modules/commercial-proposal/config";
+import { ConversationPlanCards } from "@/modules/commercial-proposal/components/ConversationPlans";
 import { cn } from "@/modules/commercial-proposal/utils/cn";
 import {
   calculateInvestment,
@@ -23,17 +25,26 @@ export default function PricingCalculator({
   config,
   selectedPlan,
   onSelectPlan,
+  selectedTierId = "restaurant",
+  onSelectTier,
 }: {
   config: CalculatorConfig;
   selectedPlan: PlanId;
   onSelectPlan: (plan: PlanId) => void;
+  selectedTierId?: string;
+  onSelectTier?: (tierId: string) => void;
 }) {
   const [months, setMonths] = useState(config.default_period_months);
   const [includeTax, setIncludeTax] = useState(false);
 
+  const effectivePlans = useMemo(
+    () => effectiveCalculatorPlans(selectedTierId),
+    [selectedTierId]
+  );
+
   const plan = useMemo(
-    () => config.plans.find((item) => item.id === selectedPlan) ?? config.plans[0],
-    [config.plans, selectedPlan]
+    () => effectivePlans.find((item) => item.id === selectedPlan) ?? effectivePlans[0],
+    [effectivePlans, selectedPlan]
   );
 
   const result = useMemo(
@@ -43,16 +54,16 @@ export default function PricingCalculator({
         months,
         taxPercentage: config.default_tax_percentage,
         includeTax,
-        allPlans: config.plans,
+        allPlans: effectivePlans,
       }),
-    [plan, months, includeTax, config.default_tax_percentage, config.plans]
+    [plan, months, includeTax, config.default_tax_percentage, effectivePlans]
   );
 
   return (
     <div className="grid gap-4 xl:grid-cols-[1.05fr_0.95fr]">
       <div className="space-y-3">
         <div className="grid gap-2 sm:grid-cols-3">
-          {config.plans.map((item: CalculatorPlan) => {
+          {effectivePlans.map((item: CalculatorPlan) => {
             const selected = item.id === selectedPlan;
             return (
               <button
@@ -90,6 +101,22 @@ export default function PricingCalculator({
             );
           })}
         </div>
+
+        {selectedPlan !== "pos_ai" && (
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
+                Volumen de conversaciones IA
+              </p>
+              <span className="text-[9px] text-slate-500">Para pedidos y atención</span>
+            </div>
+            <ConversationPlanCards
+              selectedTierId={selectedTierId}
+              onSelectTier={(tierId) => onSelectTier?.(tierId)}
+              compact
+            />
+          </div>
+        )}
 
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
           <div className="grid gap-4 sm:grid-cols-2">

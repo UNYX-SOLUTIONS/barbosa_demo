@@ -33,6 +33,14 @@ export interface UsageLimits {
   [key: string]: number;
 }
 
+export interface ConversationTier {
+  id: string;
+  name: string;
+  monthly_ai_conversations: number;
+  monthly_subscription: number;
+  recommended: boolean;
+}
+
 export interface ProposalPricing {
   implementation_fee: number;
   monthly_subscription: number;
@@ -41,6 +49,7 @@ export interface ProposalPricing {
   tax_included: boolean;
   included_services: string[];
   usage_limits: UsageLimits;
+  conversation_tiers?: ConversationTier[];
 }
 
 export interface ImplementationPhase {

@@ -9,7 +9,7 @@ import {
   Workflow,
 } from "lucide-react";
 
-import { crmProposal } from "@/modules/commercial-proposal/config";
+import { crmPricingForTier, crmProposal, getConversationTier } from "@/modules/commercial-proposal/config";
 import type { PlanId } from "@/modules/commercial-proposal/types";
 import { cn } from "@/modules/commercial-proposal/utils/cn";
 import { formatUsd } from "@/modules/commercial-proposal/utils/calculator";
@@ -25,6 +25,7 @@ import KnowledgeBaseMockup from "@/modules/commercial-proposal/components/Knowle
 import IntegrationDiagram from "@/modules/commercial-proposal/components/IntegrationDiagram";
 import ImplementationTimeline from "@/modules/commercial-proposal/components/ImplementationTimeline";
 import PricingCard from "@/modules/commercial-proposal/components/PricingCard";
+import { ConversationPlanCards } from "@/modules/commercial-proposal/components/ConversationPlans";
 import {
   TypingIndicator,
   WhatsAppBubble,
@@ -255,9 +256,14 @@ export function CrmRoadmapSlide() {
 
 export function CrmPricingSlide({
   onSelectPlan,
+  selectedTierId,
+  onSelectTier,
 }: {
   onSelectPlan: (plan: PlanId) => void;
+  selectedTierId: string;
+  onSelectTier: (tierId: string) => void;
 }) {
+  const crmPricing = crmPricingForTier(selectedTierId);
   return (
     <SlideFrame
       number={21}
@@ -266,13 +272,20 @@ export function CrmPricingSlide({
       subtitle="Una suscripción predecible para automatizar la atención y ordenar los pedidos."
       actions={<Pill tone="teal">Más IVA</Pill>}
     >
+      <div className="mb-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+        <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
+          Planes de conversaciones IA
+        </p>
+        <ConversationPlanCards selectedTierId={selectedTierId} onSelectTier={onSelectTier} />
+      </div>
       <div className="grid gap-4 xl:grid-cols-[1.05fr_0.95fr]">
         <PricingCard
           planId="crm_ai"
           name={crmProposal.short_name}
           tagline={crmProposal.tagline}
-          pricing={crmProposal.pricing}
+          pricing={crmPricing}
           tone="teal"
+          badge={getConversationTier(selectedTierId).recommended ? "Plan recomendado" : "Plan seleccionado"}
           onSelect={onSelectPlan}
         />
 
@@ -321,7 +334,7 @@ export function CrmPricingSlide({
           <div className="rounded-2xl border border-slate-200 bg-white p-3 text-[10px] text-slate-500">
             Primer año de referencia:{" "}
             <strong className="text-slate-900">
-              {formatUsd(crmProposal.pricing.first_year_total ?? 0)}
+              {formatUsd(crmPricing.first_year_total ?? 0)}
             </strong>{" "}
             antes de IVA.
           </div>

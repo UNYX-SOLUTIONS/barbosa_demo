@@ -21,8 +21,11 @@ import {
 import {
   combinedProposal,
   commercialProposal,
+  crmPricingForTier,
   crmProposal,
+  getConversationTier,
   posProposal,
+  conversationTiers,
 } from "@/modules/commercial-proposal/config";
 import type { PlanId, ProposalPricing } from "@/modules/commercial-proposal/types";
 import { cn } from "@/modules/commercial-proposal/utils/cn";
@@ -39,17 +42,27 @@ import IntegrationDiagram from "@/modules/commercial-proposal/components/Integra
 import ProposalComparison from "@/modules/commercial-proposal/components/ProposalComparison";
 import PricingCalculator from "@/modules/commercial-proposal/components/PricingCalculator";
 import PricingCard from "@/modules/commercial-proposal/components/PricingCard";
+import {
+  ConversationLimitTable,
+  ConversationPlanCards,
+} from "@/modules/commercial-proposal/components/ConversationPlans";
 import { AutoDemo, Reveal } from "@/modules/commercial-proposal/components/landing/Reveal";
 import { Section } from "@/modules/commercial-proposal/components/landing/LandingSections";
 
 export function LandingCrm({
   onSelectPlan,
+  selectedTierId,
+  onSelectTier,
 }: {
   onSelectPlan: (plan: PlanId) => void;
+  selectedTierId: string;
+  onSelectTier: (tierId: string) => void;
 }) {
   const demo = crmProposal.customer_experience_demo;
   const pipeline = crmProposal.crm_pipeline;
   const integration = crmProposal.restaurant_pe_integration;
+  const crmPricing = crmPricingForTier(selectedTierId);
+  const recommendedTier = conversationTiers.find((tier) => tier.recommended) ?? conversationTiers[1];
 
   return (
     <>
@@ -136,16 +149,28 @@ export function LandingCrm({
         id="precio-crm"
         eyebrow="Inversión IA + Kommo CRM"
         title="Atención automatizada con una suscripción predecible"
-        subtitle="Asistente virtual, WhatsApp, Kommo CRM y soporte dentro del alcance contratado."
+        subtitle={`Elige el volumen de conversaciones que necesita el restaurante. El plan Restaurante incluye ${recommendedTier.monthly_ai_conversations.toLocaleString("es-EC")} conversaciones IA al mes.`}
       >
+        <Reveal>
+          <div className="mb-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.16em] text-slate-500">
+              Planes de conversaciones IA
+            </p>
+            <ConversationPlanCards
+              selectedTierId={selectedTierId}
+              onSelectTier={onSelectTier}
+            />
+          </div>
+        </Reveal>
         <div className="grid gap-4 xl:grid-cols-[1.05fr_0.95fr]">
           <Reveal>
             <PricingCard
               planId="crm_ai"
               name={crmProposal.short_name}
               tagline={crmProposal.tagline}
-              pricing={crmProposal.pricing}
+              pricing={crmPricing}
               tone="teal"
+              badge={getConversationTier(selectedTierId).recommended ? "Plan recomendado" : "Plan seleccionado"}
               onSelect={onSelectPlan}
             />
           </Reveal>
@@ -300,6 +325,9 @@ export function LandingCombined({
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </ProposalButton>
             <p className="mt-3 text-[9px] text-slate-500">{combinedProposal.disclaimer}</p>
+            <p className="mt-2 text-[9px] text-slate-500">
+              Precio mostrado con el plan Restaurante. Los volúmenes Esencial y Alto se ajustan en la calculadora.
+            </p>
           </div>
         </Reveal>
       </div>
@@ -308,6 +336,7 @@ export function LandingCombined({
 }
 
 export function LandingComparison() {
+  const recommendedTier = conversationTiers.find((tier) => tier.recommended) ?? conversationTiers[1];
   return (
     <Section
       id="comparador"
@@ -318,6 +347,13 @@ export function LandingComparison() {
       <Reveal>
         <ProposalComparison comparison={commercialProposal.comparison} />
       </Reveal>
+      <p className="mt-2 text-[9px] text-slate-500">
+        IA + Kommo CRM: plan Restaurante con {recommendedTier.monthly_ai_conversations.toLocaleString("es-EC")} conversaciones. Esencial{" "}
+        {conversationTiers[0].monthly_ai_conversations.toLocaleString("es-EC")} desde{" "}
+        {formatUsd(conversationTiers[0].monthly_subscription)}/mes; Alto volumen{" "}
+        {conversationTiers[2].monthly_ai_conversations.toLocaleString("es-EC")} por{" "}
+        {formatUsd(conversationTiers[2].monthly_subscription)}/mes.
+      </p>
       <div className="mt-4 flex flex-col gap-3 rounded-2xl border border-blue-200 bg-blue-50 p-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-blue-900">
           ¿Quieres comparar el impacto según el período? Calcula la inversión a 12, 24 o 36 meses.
@@ -337,9 +373,13 @@ export function LandingComparison() {
 export function LandingInvestment({
   selectedPlan,
   onSelectPlan,
+  selectedTierId,
+  onSelectTier,
 }: {
   selectedPlan: PlanId;
   onSelectPlan: (plan: PlanId) => void;
+  selectedTierId: string;
+  onSelectTier: (tierId: string) => void;
 }) {
   return (
     <Section
@@ -354,6 +394,8 @@ export function LandingInvestment({
           config={commercialProposal.pricing_calculator}
           selectedPlan={selectedPlan}
           onSelectPlan={onSelectPlan}
+          selectedTierId={selectedTierId}
+          onSelectTier={onSelectTier}
         />
       </Reveal>
     </Section>
@@ -457,7 +499,7 @@ export function LandingConditions() {
               </p>
               <div className="mt-2 space-y-2">
                 <LimitList pricing={posProposal.pricing} label="POS + IA" />
-                <LimitList pricing={crmProposal.pricing} label="IA + Kommo CRM" />
+                <ConversationLimitTable />
               </div>
             </div>
             <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">

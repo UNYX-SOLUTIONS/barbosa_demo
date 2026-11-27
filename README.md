@@ -34,6 +34,10 @@ La presentación completa de 28 diapositivas se conserva en `/propuesta-comercia
 navegación por teclado/touch, índice, pantalla completa e impresión/PDF de una diapositiva
 por página.
 
+IA + Kommo CRM ofrece tres volúmenes de conversaciones centralizados en la configuración:
+Esencial (1.500), Restaurante (4.000, recomendado) y Alto volumen (8.000). El límite se
+mide en conversaciones atendidas por IA, no en mensajes individuales.
+
 - Configuración editable: `apps/frontend/src/modules/commercial-proposal/config/barbosaCommercialProposal.json`
 - Landing: `apps/frontend/src/modules/commercial-proposal/pages/CommercialLandingPage.tsx`
 - Presentación: `apps/frontend/src/modules/commercial-proposal/pages/CommercialPresentationPage.tsx`

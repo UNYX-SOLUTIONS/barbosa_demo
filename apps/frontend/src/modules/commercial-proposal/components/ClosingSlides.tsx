@@ -24,7 +24,6 @@ import {
 
 import {
   commercialProposal,
-  crmProposal,
   posProposal,
 } from "@/modules/commercial-proposal/config";
 import type { CalculatorConfig, PlanId, ProposalPricing } from "@/modules/commercial-proposal/types";
@@ -36,15 +35,20 @@ import {
   SlideFrame,
 } from "@/modules/commercial-proposal/components/primitives";
 import PricingCalculator from "@/modules/commercial-proposal/components/PricingCalculator";
+import { ConversationLimitTable } from "@/modules/commercial-proposal/components/ConversationPlans";
 
 export function CalculatorSlide({
   config,
   selectedPlan,
   onSelectPlan,
+  selectedTierId,
+  onSelectTier,
 }: {
   config: CalculatorConfig;
   selectedPlan: PlanId;
   onSelectPlan: (plan: PlanId) => void;
+  selectedTierId: string;
+  onSelectTier: (tierId: string) => void;
 }) {
   return (
     <SlideFrame
@@ -58,6 +62,8 @@ export function CalculatorSlide({
         config={config}
         selectedPlan={selectedPlan}
         onSelectPlan={onSelectPlan}
+        selectedTierId={selectedTierId}
+        onSelectTier={onSelectTier}
       />
     </SlideFrame>
   );
@@ -227,7 +233,7 @@ export function ConditionsSlide() {
             </p>
             <div className="mt-2 space-y-2">
               <LimitList pricing={posProposal.pricing} label="POS + IA" />
-              <LimitList pricing={crmProposal.pricing} label="IA + Kommo CRM" />
+              <ConversationLimitTable />
             </div>
           </div>
 

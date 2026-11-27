@@ -27,6 +27,7 @@ const navItems = [
 export default function CommercialLandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedPlan, setSelectedPlan] = useState<PlanId>("complete_solution");
+  const [selectedTierId, setSelectedTierId] = useState("restaurant");
 
   const selectPlanAndScroll = (plan: PlanId) => {
     setSelectedPlan(plan);
@@ -132,10 +133,19 @@ export default function CommercialLandingPage() {
         <LandingHero />
         <LandingSolutions onSelectPlan={selectPlanAndScroll} />
         <LandingPos onSelectPlan={selectPlanAndScroll} />
-        <LandingCrm onSelectPlan={selectPlanAndScroll} />
+        <LandingCrm
+          onSelectPlan={selectPlanAndScroll}
+          selectedTierId={selectedTierId}
+          onSelectTier={setSelectedTierId}
+        />
         <LandingCombined onSelectPlan={selectPlanAndScroll} />
         <LandingComparison />
-        <LandingInvestment selectedPlan={selectedPlan} onSelectPlan={setSelectedPlan} />
+        <LandingInvestment
+          selectedPlan={selectedPlan}
+          onSelectPlan={setSelectedPlan}
+          selectedTierId={selectedTierId}
+          onSelectTier={setSelectedTierId}
+        />
         <LandingConditions />
         <LandingFinalCta />
       </main>

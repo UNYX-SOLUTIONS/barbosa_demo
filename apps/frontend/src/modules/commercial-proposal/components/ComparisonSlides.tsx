@@ -16,6 +16,7 @@ import {
 import {
   combinedProposal,
   commercialProposal,
+  conversationTiers,
 } from "@/modules/commercial-proposal/config";
 import type { PlanId } from "@/modules/commercial-proposal/types";
 import { cn } from "@/modules/commercial-proposal/utils/cn";
@@ -32,6 +33,7 @@ export function ComparisonSlide({
 }: {
   onSelectPlan: (plan: PlanId) => void;
 }) {
+  const recommendedTier = conversationTiers.find((tier) => tier.recommended) ?? conversationTiers[1];
   return (
     <SlideFrame
       number={22}
@@ -48,6 +50,9 @@ export function ComparisonSlide({
       }
     >
       <ProposalComparison comparison={commercialProposal.comparison} />
+      <p className="mt-2 text-[9px] text-slate-500">
+        IA + Kommo CRM: plan Restaurante con {recommendedTier.monthly_ai_conversations.toLocaleString("es-EC")} conversaciones. Esencial {conversationTiers[0].monthly_ai_conversations.toLocaleString("es-EC")} desde {formatUsd(conversationTiers[0].monthly_subscription)}/mes; Alto volumen {conversationTiers[2].monthly_ai_conversations.toLocaleString("es-EC")} por {formatUsd(conversationTiers[2].monthly_subscription)}/mes.
+      </p>
     </SlideFrame>
   );
 }
@@ -275,6 +280,9 @@ export function CombinedPricingSlide({
 
           <p className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[9px] text-amber-800">
             {combinedProposal.disclaimer}
+          </p>
+          <p className="text-[9px] text-slate-500">
+            Precio mostrado con el plan Restaurante. Los volúmenes Esencial y Alto se ajustan en la calculadora.
           </p>
         </div>
       </div>
